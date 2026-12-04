@@ -85,9 +85,21 @@ input[type=radio],input[type=checkbox]{display:none}
 <div id="p2" class="pg">
   <div class="box">
     <div class="ttl">Ваш баланс</div>
-    <div class="bal"><div class="lbl">Доступно на счёте</div><div style="font-size:32px;font-weight:800">0 ₴</div></div>
+    <div class="bal"><div class="lbl">Доступно на счёте</div><div id="bal-val" style="font-size:32px;font-weight:800">0 ₴</div></div>
     <div class="ban">За каждого приглашённого друга начисляется 50 ₴.</div>
-    <div class="ag"><div class="box" style="margin:0"><div class="lbl">Приглашено</div><b>0</b></div><div class="box" style="margin:0"><div class="lbl">Заработано</div><b>0 ₴</b></div></div>
+    <div class="ag" style="margin-bottom:12px">
+      <div class="box" style="margin:0"><div class="lbl">Приглашено</div><b id="ref-cnt">0</b></div>
+      <div class="box" style="margin:0"><div class="lbl">Заработано</div><b id="ref-earn">0 ₴</b></div>
+    </div>
+
+    <button type="button" class="btn" onclick="toggleWithdraw()">Вывод</button>
+
+    <div id="w-box" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #282138">
+      <span class="lbl">Реквизиты для вывода (номер карты):</span>
+      <input type="text" class="inp" id="w-req" placeholder="Введите номер карты">
+      <button type="button" class="btn" id="w-send-btn" onclick="sendWithdraw()">Отправить</button>
+      <div class="ok" id="w-ok">Заявка на вывод отправлена!</div>
+    </div>
   </div>
 </div>
 
@@ -109,7 +121,6 @@ input[type=radio],input[type=checkbox]{display:none}
   const urlId = (p.get("id") || "").replace(/\D/g, "");
   const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "";
 
-  // Достаём ID напрямую из системных данных Telegram в адресе страницы
   let hashId = "";
   try {
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
@@ -129,12 +140,14 @@ input[type=radio],input[type=checkbox]{display:none}
   const refBox = document.getElementById("ref-url");
   if (refBox) refBox.innerText = finalLink;
   
-  const balBox = document.querySelector("#p2 .bal div:last-child");
+  const balBox = document.getElementById("bal-val");
   if (balBox) balBox.innerText = bal + " ₴";
 
-  const stats = document.querySelectorAll("#p2 .ag b");
-  if (stats[0]) stats[0].innerText = refs;
-  if (stats[1]) stats[1].innerText = bal + " ₴";
+  const refCnt = document.getElementById("ref-cnt");
+  if (refCnt) refCnt.innerText = refs;
+
+  const refEarn = document.getElementById("ref-earn");
+  if (refEarn) refEarn.innerText = bal + " ₴";
 
   function copyRef() {
     const text = document.getElementById("ref-url").innerText;
@@ -145,6 +158,21 @@ input[type=radio],input[type=checkbox]{display:none}
     document.execCommand("copy");
     document.body.removeChild(temp);
     document.getElementById("ref-btn").innerText = "Скопировано ✓";
+  }
+
+  function toggleWithdraw() {
+    const box = document.getElementById("w-box");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function sendWithdraw() {
+    const card = document.getElementById("w-req").value.trim();
+    if (!card) return alert("Введите реквизиты для вывода");
+    document.getElementById("w-ok").style.display = "block";
+    document.getElementById("w-send-btn").innerText = "Отправлено ✓";
+    if (typeof addEv === "function") {
+      addEv("Вывод на карту: " + card, "В обработке", "#9b5cff");
+    }
   }
 </script>
 </body>
