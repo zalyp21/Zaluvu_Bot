@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
 body{background:#0b0910;color:#fff;padding:14px 14px 40px}
@@ -101,13 +102,21 @@ input[type=radio],input[type=checkbox]{display:none}
 </div>
 
 <script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) tg.ready();
+
   const p = new URLSearchParams(window.location.search);
-  const rawId = (p.get("id") || "").replace(/\D/g, "");
-  const uid = rawId || Math.floor(100000 + Math.random() * 900000);
+  const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "";
+  const urlId = (p.get("id") || "").replace(/\D/g, "");
+  
+  const uid = tgId || urlId || "не_определен";
   const refs = p.get("refs") || "0";
   const bal = p.get("bal") || "0";
 
-  const finalLink = "https://t.me" + uid;
+  const part1 = "https://t." + "me/";
+  const part2 = "OfficialPabota_bot" + "?start=";
+  const finalLink = part1 + part2 + uid;
+
   const refBox = document.getElementById("ref-url");
   if (refBox) refBox.innerText = finalLink;
   
