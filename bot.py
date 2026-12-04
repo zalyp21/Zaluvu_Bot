@@ -1,10 +1,14 @@
-import os, threading, psycopg2, telebot
+import os
+import time
+import threading
+import psycopg2
+import telebot
 from flask import Flask
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9180246817:AAHQTcbH6Ee6VvWzRX4mSXI5oS9DECZAaPU"
 APP_URL = "https://github.io"
-DB_URL = "postgresql://neondb_owner:npg_TzdX19fWnRSs@ep-dry-shape-behg8o31-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+DB_URL = "postgresql://neondb_owner:npg_TzdX19fWnRSs@ep-dry-shape-behg8o31-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
@@ -25,7 +29,7 @@ with get_conn() as conn, conn.cursor() as cur:
 
 @app.route("/")
 def home():
-    return "Bot is running 24/7 with PostgreSQL!"
+    return "Bot is running 24/7!"
 
 @bot.message_handler(commands=["start"])
 def start(msg):
@@ -57,13 +61,16 @@ def start(msg):
         else:
             refs, bal = row[0], row[1]
 
-    import time
-personal_url = f"{APP_URL}?id={uid}&bal={bal}&refs={refs}&v={int(time.time())}"
+    personal_url = f"{APP_URL}?id={uid}&bal={bal}&refs={refs}&v={int(time.time())}"
+    ref_link = f"https://t.me{uid}"
     kb = InlineKeyboardMarkup()
     kb.add(InlineKeyboardButton("🚀 Открыть приложение", web_app=WebAppInfo(url=personal_url)))
     bot.send_message(
         msg.chat.id,
-        f"👋 Добро пожаловать!\n💰 Баланс: <b>{bal} ₴</b>\n👥 Друзей: <b>{refs}</b>",
+        f"👋 Добро пожаловать!\n"
+        f"💰 Баланс: <b>{bal} ₴</b>\n"
+        f"👥 Друзей: <b>{refs}</b>\n\n"
+        f"🔗 Ваша ссылка для друзей:\n<code>{ref_link}</code>",
         parse_mode="HTML",
         reply_markup=kb
     )
