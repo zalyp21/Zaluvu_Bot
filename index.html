@@ -106,10 +106,19 @@ input[type=radio],input[type=checkbox]{display:none}
   if (tg) tg.ready();
 
   const p = new URLSearchParams(window.location.search);
-  const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "";
   const urlId = (p.get("id") || "").replace(/\D/g, "");
-  
-  const uid = tgId || urlId || "не_определен";
+  const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "";
+
+  // Достаём ID напрямую из системных данных Telegram в адресе страницы
+  let hashId = "";
+  try {
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    const webAppData = new URLSearchParams(hashParams.get("tgWebAppData") || "");
+    const userJson = JSON.parse(webAppData.get("user") || "{}");
+    if (userJson.id) hashId = String(userJson.id);
+  } catch (e) {}
+
+  const uid = tgId || hashId || urlId || "не_определен";
   const refs = p.get("refs") || "0";
   const bal = p.get("bal") || "0";
 
