@@ -3,42 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
-body{background:#0b0910;color:#fff;padding:14px 14px 40px}
-input[type=radio],input[type=checkbox]{display:none}
-.box{background:#151120;border:1px solid #282138;border-radius:18px;padding:16px;margin-bottom:14px}
-.ttl{font-size:19px;font-weight:700;margin-bottom:10px}
-.txt{font-size:14.5px;color:#d6c7ff;margin-bottom:12px;line-height:1.45}
-.lbl{font-size:12.5px;color:#9e97b0;margin-bottom:6px;display:block}
-.how{display:flex;justify-content:space-between;background:#151120;border:1px solid #453370;border-radius:14px;padding:13px 16px;margin-bottom:12px;color:#e2d6ff;font-size:14.5px;font-weight:700;cursor:pointer}
-.how-txt{display:none;background:#1a1429;border:1px solid #5938b5;border-radius:14px;padding:14px;margin-bottom:14px;font-size:13.5px;color:#d6c7ff;line-height:1.45}
-.how-txt p{margin-bottom:6px}
-#ch:checked~.how-txt{display:block}
+body{background:#0b0910;color:#fff;padding:14px}
+input[type=radio]{display:none}
+.box{background:#151120;border:1px solid #282138;border-radius:18px;padding:16px}
+.ttl{font-size:20px;font-weight:700;margin-bottom:12px}
+.lbl{font-size:13px;color:#9e97b0;margin-bottom:6px;display:block}
+.txt{font-size:14.5px;color:#d6c7ff;margin-bottom:12px;line-height:1.4}
 .ag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .ab{text-align:center;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:10px;color:#b7afc9;font-size:14px;font-weight:700;cursor:pointer}
 #a1:checked~.ag label[for=a1],#a2:checked~.ag label[for=a2],#a3:checked~.ag label[for=a3],#a4:checked~.ag label[for=a4]{background:rgba(155,92,255,.25);border-color:#9b5cff;color:#fff}
 .sh-b{background:rgba(76,175,80,.14);border:1px solid rgba(76,175,80,.45);border-radius:10px;padding:8px;font-size:13px;font-weight:600;color:#81c784;text-align:center;margin-bottom:12px}
 .sh{display:none;font-weight:800}
 #a1:checked~.sh-b .s1,#a2:checked~.sh-b .s2,#a3:checked~.sh-b .s3,#a4:checked~.sh-b .s4{display:inline}
-.rq{display:flex;align-items:center;justify-content:space-between;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:11px 14px;margin-bottom:12px;gap:8px}
-.cm{background:rgba(155,92,255,.18);border:1px solid #6b42d6;color:#e2d6ff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.rq{display:flex;align-items:center;justify-content:space-between;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:11px 14px;margin-bottom:12px}
+.cm{background:rgba(155,92,255,.18);border:1px solid #6b42d6;color:#e2d6ff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
 .inp{width:100%;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:12px;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
-.btn{display:block;text-align:center;width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#7444ff,#9b5cff);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.btn2{display:block;text-align:center;width:100%;padding:11px;border:1px solid #5938b5;border-radius:14px;background:rgba(124,77,255,.16);color:#e2d6ff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px}
+.btn{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#7444ff,#9b5cff);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.btn2{width:100%;padding:11px;border:1px solid #5938b5;border-radius:14px;background:rgba(124,77,255,.16);color:#e2d6ff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px}
 .ok{display:none;text-align:center;font-size:13px;color:#81c784;background:rgba(76,175,80,.15);border:1px solid rgba(76,175,80,.4);border-radius:10px;padding:9px;margin-top:10px;font-weight:600}
-.ev{display:flex;background:#13101c;border:1px solid #251f34;border-radius:12px;padding:11px;margin-top:8px;justify-content:space-between;font-size:13px}
 </style>
 </head>
 <body>
-<!-- Содержимое index.html доступно в веб-документах -->
+<div class="box">
+  <div class="ttl">Залив</div>
+  <span class="lbl">Выберите сумму залива:</span>
+  <input type="radio" name="a" id="a1" checked><input type="radio" name="a" id="a2"><input type="radio" name="a" id="a3"><input type="radio" name="a" id="a4">
+  <div class="ag">
+    <label for="a1" class="ab">10 000 ₴</label>
+    <label for="a2" class="ab">30 000 ₴</label>
+    <label for="a3" class="ab">50 000 ₴</label>
+    <label for="a4" class="ab">100 000 ₴</label>
+  </div>
+  <div class="sh-b">Ваши 30% от суммы: <span class="sh s1">3 000 ₴</span><span class="sh s2">9 000 ₴</span><span class="sh s3">15 000 ₴</span><span class="sh s4">30 000 ₴</span></div>
+  <div class="txt">Для начала работы внесите залог <b>150 ₴</b> на реквизиты:</div>
+  <div class="rq"><span style="color:#9b5cff;font-weight:800;font-size:15.5px">5232 4410 5797 2155</span><button type="button" class="cm" id="cb" onclick="navigator.clipboard.writeText('5232 4410 5797 2155');this.innerText='Скопировано ✓'">Скопировать</button></div>
+  <span class="lbl">Ваши реквизиты:</span>
+  <input type="text" class="inp" id="ur" placeholder="Введите номер карты">
+  <button type="button" class="btn2" onclick="if(document.getElementById('ur').value.trim())this.innerText='Реквизиты отправлены ✓'">Отправить реквизиты</button>
+  <button type="button" class="btn" onclick="document.getElementById('ok').style.display='block'">Оплатил</button>
+  <div class="ok" id="ok">Заявка на проверку залога (150 ₴) отправлена!</div>
+</div>
 </body>
 </html>
-import os
-import threading
-import telebot
-from flask import Flask, Response
-from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
-
-# Код инициализации бота доступен в веб-документах
