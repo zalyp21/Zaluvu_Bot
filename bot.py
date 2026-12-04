@@ -1,13 +1,12 @@
 import os
-import time
 import threading
 import psycopg2
 import telebot
-from flask import Flask
+from flask import Flask, request, Response
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9180246817:AAHQTcbH6Ee6VvWzRX4mSXI5oS9DECZAaPU"
-APP_URL = "https://github.io"
+RENDER_URL = "https://onrender.com"
 DB_URL = "postgresql://neondb_owner:npg_TzdX19fWnRSs@ep-dry-shape-behg8o31-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require"
 
 bot = telebot.TeleBot(BOT_TOKEN)
@@ -29,7 +28,21 @@ with get_conn() as conn, conn.cursor() as cur:
 
 @app.route("/")
 def home():
-    return "Bot is running 24/7!"
+    uid = request.args.get("id", "")
+    refs, bal = 0, 0
+    if uid:
+        with get_conn() as conn, conn.cursor() as cur:
+            cur.execute("SELECT refs, bal FROM users WHERE uid = %s", (uid,))
+            row = cur.fetchone()
+            if row:
+                refs, bal = row[0], row[1]
+
+    with open("index.html", "r", encoding="utf-8") as f:
+        html = f.read()
+    
+    inject = f"<script>window.USER_DATA = {{id: '{uid}', bal: {bal}, refs: {refs}}};</script>"
+    html = html.replace("</head>", inject + "</head>")
+    return Response(html, mimetype="text/html")
 
 @bot.message_handler(commands=["start"])
 def start(msg):
@@ -48,24 +61,27 @@ def start(msg):
         else:
             refs, bal, invited_by = row[0], row[1], row[2]
 
-        # Засчитываем переход по реферальной ссылке
         if ref_param.isdigit() and ref_param != uid and invited_by is None:
             cur.execute("SELECT bal FROM users WHERE uid = %s", (ref_param,))
             ref_row = cur.fetchone()
-            if ref_row is not None:
+            if ref_row is None:
+                cur.execute("INSERT INTO users (uid, refs, bal, invited_by) VALUES (%s, 1, 50, NULL)", (ref_param,))
+                new_bal = 50
+            else:
                 new_bal = ref_row[0] + 50
                 cur.execute("UPDATE users SET refs = refs + 1, bal = %s WHERE uid = %s", (new_bal, ref_param))
-                cur.execute("UPDATE users SET invited_by = %s WHERE uid = %s", (ref_param, uid))
-                conn.commit()
-                try:
-                    bot.send_message(ref_param, f"🎉 По вашей ссылке перешёл друг! Баланс: {new_bal} ₴")
-                except Exception:
-                    pass
+            
+            cur.execute("UPDATE users SET invited_by = %s WHERE uid = %s", (ref_param, uid))
+            conn.commit()
+            try:
+                bot.send_message(ref_param, f"🎉 По вашей ссылке перешёл друг! Баланс: {new_bal} ₴")
+            except Exception:
+                pass
 
-    personal_url = f"{APP_URL}?id={uid}&bal={bal}&refs={refs}&v={int(time.time())}"
+    app_link = f"{RENDER_URL}/?id={uid}"
     ref_link = f"https://t.me{uid}"
     kb = InlineKeyboardMarkup()
-    kb.add(InlineKeyboardButton("🚀 Открыть приложение", web_app=WebAppInfo(url=personal_url)))
+    kb.add(InlineKeyboardButton("🚀 Открыть приложение", web_app=WebAppInfo(url=app_link)))
     bot.send_message(
         msg.chat.id,
         f"👋 Добро пожаловать!\n"
