@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini App</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0b0910;
+      color: #ffffff;
+      padding: 16px 16px 96px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #171322 0%, #110e19 100%);
+      border: 1px solid #282138;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-bar {
+      height: 18px;
+      background: linear-gradient(90deg, #7c4dff 0%, #5b32cc 65%, #231c36 65%);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: #9e97b0;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: #7d768f;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #171322 0%, #100d17 100%);
+      border: 1px solid #282138;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #b7b0c8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #9e97b0;
+      margin-bottom: 16px;
+    }
+
+    .balance-window {
+      background: linear-gradient(135deg, #211836 0%, #140f21 100%);
+      border: 1px solid #453370;
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .balance-window-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a99ec4;
+      margin-bottom: 8px;
+    }
+
+    .balance-window-amount {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ref-bonus-banner {
+      background-color: rgba(124, 77, 255, 0.14);
+      border: 1px solid #5938b5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #d6c7ff;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .ref-link-box {
+      background-color: #0e0b14;
+      border: 1px solid #352b4d;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+      color: #b7b0c8;
+      word-break: break-all;
+      margin-bottom: 14px;
+      user-select: all;
+    }
+
+    .textarea-field {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #352b4d;
+      background-color: #0e0b14;
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .textarea-field:focus {
+      border-color: #8c5cff;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #7444ff 0%, #9b5cff 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #b7b0c8;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .badge-num {
+      display: inline-block;
+      background-color: #7c4dff;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .empty-box, .event-item {
+      background-color: #13101c;
+      border: 1px solid #251f34;
+      border-radius: 14px;
+      padding: 16px;
+      color: #888199;
+      font-size: 14px;
+    }
+
+    .event-item {
+      color: #e4dff0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab-page {
+      display: none;
+    }
+    .tab-page.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #120f1a;
+      border-top: 1px solid #262035;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      min-height: 62px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 9999;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-right: 1px solid #1e192b;
+      color: #8c84a1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 10px 4px;
+      cursor: pointer;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .nav-item:last-child {
+      border-right: none;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background-color: rgba(155, 92, 255, 0.12);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 3px;
+      background-color: #9b5cff;
+      border-radius: 0 0 3px 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tab1" class="tab-page active">
+    <div class="top-grid">
+      <div class="stat-card">
+        <div class="stat-bar"></div>
+        <div class="stat-label">Отправлено</div>
+        <div class="stat-value" id="sent-stat">0</div>
+        <div class="stat-sub">Всего заявок</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-bar"></div>
+        <div class="stat-label">Статус</div>
+        <div class="stat-value">OK</div>
+        <div class="stat-sub">Система активна</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-kicker">Рабочее окно</div>
+      <div class="hero-title">Начать работу</div>
+      <div class="hero-desc">
+        Заполните поле ниже и нажмите кнопку, чтобы отправить данные.
+      </div>
+      <textarea id="work-input" class="textarea-field" placeholder="Введите данные..."></textarea>
+      <button type="button" class="main-btn" onclick="sendWork()">Отправил</button>
+    </div>
+
+    <div class="section-kicker">Активность</div>
+    <div class="section-title">Последние события</div>
+    <div class="badge-num" id="event-count">00</div>
+    <div class="event-list" id="event-list">
+      <div class="empty-box">Пока нет событий</div>
+    </div>
+  </div>
+
+  <div id="tab2" class="tab-page">
+    <div class="hero-card">
+      <div class="hero-kicker">Кошелёк</div>
+      <div class="hero-title">Ваш баланс</div>
+      <div class="balance-window">
+        <div class="balance-window-label">Доступно на счёте</div>
+        <div class="balance-window-amount" id="balance-display">0 ₴</div>
+      </div>
+      <div class="hero-desc">
+        За каждого приглашённого друга начисляется 50 ₴.
+      </div>
+    </div>
+  </div>
+
+  <div id="tab3" class="tab-page">
+    <div class="top-grid">
+      <div class="stat-card">
+        <div class="stat-bar"></div>
+        <div class="stat-label">Приглашено</div>
+        <div class="stat-value">0</div>
+        <div class="stat-sub">Друзей</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-bar"></div>
+        <div class="stat-label">Заработано</div>
+        <div class="stat-value">0 ₴</div>
+        <div class="stat-sub">С рефералов</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-kicker">Партнёрская ссылка</div>
+      <div class="hero-title">Пригласить друзей</div>
+      <div class="ref-bonus-banner">
+        За каждого приглашённого друга — 50 грн
+      </div>
+      <div class="ref-link-box" id="ref-link">https://t.me</div>
+      <button type="button" class="main-btn" onclick="copyRef()">Скопировать ссылку</button>
+    </div>
+  </div>
+
+  <div id="tab4" class="tab-page">
+    <div class="hero-card">
+      <div class="hero-kicker">Тикет-система</div>
+      <div class="hero-title">Поддержка</div>
+      <div class="hero-desc">
+        Оставьте тикет с вашим вопросом — он будет отправлен в чат бота.
+      </div>
+      <textarea id="ticket-input" class="textarea-field" placeholder="Опишите ваш вопрос..."></textarea>
+      <button type="button" class="main-btn" onclick="createTicket()">Отправить тикет</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="switchTab('tab1', this)">Начать работу</button>
+    <button type="button" class="nav-item" onclick="switchTab('tab2', this)">Баланс</button>
+    <button type="button" class="nav-item" onclick="switchTab('tab3', this)">Рефералы</button>
+    <button type="button" class="nav-item" onclick="switchTab('tab4', this)">Поддержка</button>
+  </nav>
+
+  <script>
+    var BOT_USERNAME = "your_bot";
+    var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.expand();
+    }
+
+    var tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 10001 };
+    document.getElementById("ref-link").textContent = "https://t.me" + BOT_USERNAME + "?start=ref_" + tgUser.id;
+
+    var events = new Array();
+    try {
+      var saved = localStorage.getItem("events");
