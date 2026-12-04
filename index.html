@@ -95,18 +95,21 @@ input[type=radio],input[type=checkbox]{display:none}
     <div class="ttl">Пригласить друзей</div>
     <div class="ban">За каждого приглашённого друга — 50 грн</div>
     <span class="lbl">Ваша персональная реферальная ссылка:</span>
-    <input type="text" class="inp" id="ref-url" style="color:#9b5cff;font-weight:600" readonly>
+    <div id="ref-url" class="inp" style="color:#9b5cff;font-weight:700;word-break:break-all;user-select:all;min-height:44px">Загрузка...</div>
     <button type="button" class="btn" id="ref-btn" onclick="copyRef()">Скопировать ссылку</button>
   </div>
 </div>
 
 <script>
   const p = new URLSearchParams(window.location.search);
-  const uid = p.get("id") || Math.floor(100000 + Math.random() * 900000);
+  const rawId = (p.get("id") || "").replace(/\D/g, "");
+  const uid = rawId || Math.floor(100000 + Math.random() * 900000);
   const refs = p.get("refs") || "0";
   const bal = p.get("bal") || "0";
 
-  document.getElementById("ref-url").value = "https://t.me" + uid;
+  const finalLink = "https://t.me" + uid;
+  const refBox = document.getElementById("ref-url");
+  if (refBox) refBox.innerText = finalLink;
   
   const balBox = document.querySelector("#p2 .bal div:last-child");
   if (balBox) balBox.innerText = bal + " ₴";
@@ -116,9 +119,13 @@ input[type=radio],input[type=checkbox]{display:none}
   if (stats[1]) stats[1].innerText = bal + " ₴";
 
   function copyRef() {
-    const inp = document.getElementById("ref-url");
-    inp.select();
-    navigator.clipboard.writeText(inp.value);
+    const text = document.getElementById("ref-url").innerText;
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
     document.getElementById("ref-btn").innerText = "Скопировано ✓";
   }
 </script>
