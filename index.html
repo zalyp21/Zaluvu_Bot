@@ -6,7 +6,11 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
 body{background:#0b0910;color:#fff;padding:14px}
-input[type=radio]{display:none}
+input[type=radio],input[type=checkbox]{display:none}
+.how{display:flex;justify-content:space-between;background:#151120;border:1px solid #453370;border-radius:14px;padding:13px 16px;margin-bottom:12px;color:#e2d6ff;font-size:14.5px;font-weight:700;cursor:pointer}
+.how-txt{display:none;background:#1a1429;border:1px solid #5938b5;border-radius:14px;padding:14px;margin-bottom:14px;font-size:13.5px;color:#d6c7ff;line-height:1.45}
+.how-txt p{margin-bottom:6px}
+#ch:checked~.how-txt{display:block}
 .box{background:#151120;border:1px solid #282138;border-radius:18px;padding:16px}
 .ttl{font-size:20px;font-weight:700;margin-bottom:12px}
 .lbl{font-size:13px;color:#9e97b0;margin-bottom:6px;display:block}
@@ -26,6 +30,13 @@ input[type=radio]{display:none}
 </style>
 </head>
 <body>
+<input type="checkbox" id="ch">
+<label for="ch" class="how"><span>Как работать?</span><span style="color:#9b5cff">▼</span></label>
+<div class="how-txt">
+  <p>1. Внесите залог на указанные реквизиты и оставьте свой номер карты.</p>
+  <p>2. Сумма платежей равна залогу (залог <b>1 000 ₴</b> — платежи по <b>1 000 ₴</b>).</p>
+  <p>3. <b>30%</b> оставляете себе, <b>70%</b> отправляете боту — и так далее.</p>
+</div>
 <div class="box">
   <div class="ttl">Залив</div>
   <span class="lbl">Выберите сумму залива:</span>
@@ -37,13 +48,13 @@ input[type=radio]{display:none}
     <label for="a4" class="ab">100 000 ₴</label>
   </div>
   <div class="sh-b">Ваши 30% от суммы: <span class="sh s1">3 000 ₴</span><span class="sh s2">9 000 ₴</span><span class="sh s3">15 000 ₴</span><span class="sh s4">30 000 ₴</span></div>
-  <div class="txt">Для начала работы внесите залог <b>150 ₴</b> на реквизиты:</div>
+  <div class="txt">Для начала работы внесите залог <b>1000 ₴</b> на реквизиты:</div>
   <div class="rq"><span style="color:#9b5cff;font-weight:800;font-size:15.5px">5232 4410 5797 2155</span><button type="button" class="cm" id="cb" onclick="navigator.clipboard.writeText('5232 4410 5797 2155');this.innerText='Скопировано ✓'">Скопировать</button></div>
   <span class="lbl">Ваши реквизиты:</span>
   <input type="text" class="inp" id="ur" placeholder="Введите номер карты">
   <button type="button" class="btn2" onclick="if(document.getElementById('ur').value.trim())this.innerText='Реквизиты отправлены ✓'">Отправить реквизиты</button>
   <button type="button" class="btn" onclick="document.getElementById('ok').style.display='block'">Оплатил</button>
-  <div class="ok" id="ok">Заявка на проверку залога (150 ₴) отправлена!</div>
+  <div class="ok" id="ok">Заявка на проверку залога (1000 ₴) отправлена!</div>
 </div>
 </body>
 </html>
