@@ -59,7 +59,6 @@ def start(msg):
 
     import time
 personal_url = f"{APP_URL}?id={uid}&bal={bal}&refs={refs}&v={int(time.time())}"
-
     kb = InlineKeyboardMarkup()
     kb.add(InlineKeyboardButton("🚀 Открыть приложение", web_app=WebAppInfo(url=personal_url)))
     bot.send_message(
