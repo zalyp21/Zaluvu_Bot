@@ -34,32 +34,33 @@ def home():
 @bot.message_handler(commands=["start"])
 def start(msg):
     uid = str(msg.from_user.id)
-    args = msg.text.split()
+    parts = msg.text.split()
+    ref_param = parts[1].replace("ref_", "") if len(parts) > 1 else ""
 
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT refs, bal FROM users WHERE uid = %s", (uid,))
+        cur.execute("SELECT refs, bal, invited_by FROM users WHERE uid = %s", (uid,))
         row = cur.fetchone()
 
         if row is None:
-            invited_by = None
-            if len(args) > 1 and args[1].isdigit() and args[1] != uid:
-                ref_id = args[1]
-                cur.execute("SELECT bal FROM users WHERE uid = %s", (ref_id,))
-                ref_row = cur.fetchone()
-                if ref_row is not None:
-                    invited_by = ref_id
-                    new_bal = ref_row[0] + 50
-                    cur.execute("UPDATE users SET refs = refs + 1, bal = %s WHERE uid = %s", (new_bal, ref_id))
-                    try:
-                        bot.send_message(ref_id, f"🎉 По вашей ссылке перешёл друг! Баланс: {new_bal} ₴")
-                    except Exception:
-                        pass
-
-            cur.execute("INSERT INTO users (uid, refs, bal, invited_by) VALUES (%s, 0, 0, %s)", (uid, invited_by))
+            cur.execute("INSERT INTO users (uid, refs, bal, invited_by) VALUES (%s, 0, 0, NULL)", (uid,))
             conn.commit()
-            refs, bal = 0, 0
+            refs, bal, invited_by = 0, 0, None
         else:
-            refs, bal = row[0], row[1]
+            refs, bal, invited_by = row[0], row[1], row[2]
+
+        # Засчитываем переход по реферальной ссылке
+        if ref_param.isdigit() and ref_param != uid and invited_by is None:
+            cur.execute("SELECT bal FROM users WHERE uid = %s", (ref_param,))
+            ref_row = cur.fetchone()
+            if ref_row is not None:
+                new_bal = ref_row[0] + 50
+                cur.execute("UPDATE users SET refs = refs + 1, bal = %s WHERE uid = %s", (new_bal, ref_param))
+                cur.execute("UPDATE users SET invited_by = %s WHERE uid = %s", (ref_param, uid))
+                conn.commit()
+                try:
+                    bot.send_message(ref_param, f"🎉 По вашей ссылке перешёл друг! Баланс: {new_bal} ₴")
+                except Exception:
+                    pass
 
     personal_url = f"{APP_URL}?id={uid}&bal={bal}&refs={refs}&v={int(time.time())}"
     ref_link = f"https://t.me{uid}"
@@ -76,6 +77,7 @@ def start(msg):
     )
 
 def run_bot():
+    bot.remove_webhook()
     bot.polling(none_stop=True)
 
 if __name__ == "__main__":
