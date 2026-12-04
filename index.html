@@ -117,37 +117,16 @@ input[type=radio],input[type=checkbox]{display:none}
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) tg.ready();
 
-  const p = new URLSearchParams(window.location.search);
-  const urlId = (p.get("id") || "").replace(/\D/g, "");
-  const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "";
-
-  let hashId = "";
-  try {
-    const hashParams = new URLSearchParams(window.location.hash.slice(1));
-    const webAppData = new URLSearchParams(hashParams.get("tgWebAppData") || "");
-    const userJson = JSON.parse(webAppData.get("user") || "{}");
-    if (userJson.id) hashId = String(userJson.id);
-  } catch (e) {}
-
-  const uid = tgId || hashId || urlId || "не_определен";
-  const refs = p.get("refs") || "0";
-  const bal = p.get("bal") || "0";
+  const u = window.USER_DATA || {id: "", bal: 0, refs: 0};
+  const uid = u.id || (tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : "не_определен");
 
   const part1 = "https://t." + "me/";
   const part2 = "OfficialPabota_bot" + "?start=";
-  const finalLink = part1 + part2 + uid;
-
-  const refBox = document.getElementById("ref-url");
-  if (refBox) refBox.innerText = finalLink;
+  document.getElementById("ref-url").innerText = part1 + part2 + uid;
   
-  const balBox = document.getElementById("bal-val");
-  if (balBox) balBox.innerText = bal + " ₴";
-
-  const refCnt = document.getElementById("ref-cnt");
-  if (refCnt) refCnt.innerText = refs;
-
-  const refEarn = document.getElementById("ref-earn");
-  if (refEarn) refEarn.innerText = bal + " ₴";
+  document.getElementById("bal-val").innerText = u.bal + " ₴";
+  document.getElementById("ref-cnt").innerText = u.refs;
+  document.getElementById("ref-earn").innerText = u.bal + " ₴";
 
   function copyRef() {
     const text = document.getElementById("ref-url").innerText;
