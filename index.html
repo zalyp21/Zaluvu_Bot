@@ -380,9 +380,9 @@
   <script>
     const BOT_USERNAME = "your_bot"; // Впишите юзернейм вашего бота без @
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) tg.expand();
+    if (tg) {
+      tg.expand();
+    }
 
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+    const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user)
       ? tg.initDataUnsafe.user
-      : { id: 10001 };
-
