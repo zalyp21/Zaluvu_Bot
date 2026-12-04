@@ -8,11 +8,6 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
 body{background:#0b0910;color:#fff;padding:14px 14px 40px}
 input[type=radio],input[type=checkbox]{display:none}
-.tabs{display:flex;gap:6px;margin-bottom:14px;background:#120f1a;padding:6px;border-radius:14px;border:1px solid #262035}
-.tabs label{flex:1;text-align:center;padding:10px 4px;border-radius:10px;color:#8c84a1;font-size:12.5px;font-weight:700;cursor:pointer}
-#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3]{background:#7444ff;color:#fff}
-.pg{display:none}
-#t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}
 .box{background:#151120;border:1px solid #282138;border-radius:18px;padding:16px;margin-bottom:14px}
 .ttl{font-size:19px;font-weight:700;margin-bottom:10px}
 .txt{font-size:14.5px;color:#d6c7ff;margin-bottom:12px;line-height:1.45}
@@ -29,130 +24,14 @@ input[type=radio],input[type=checkbox]{display:none}
 #a1:checked~.sh-b .s1,#a2:checked~.sh-b .s2,#a3:checked~.sh-b .s3,#a4:checked~.sh-b .s4{display:inline}
 .rq{display:flex;align-items:center;justify-content:space-between;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:11px 14px;margin-bottom:12px;gap:8px}
 .cm{background:rgba(155,92,255,.18);border:1px solid #6b42d6;color:#e2d6ff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.cm b{display:none}
-#cc:checked~.rq .cm{border-color:#4caf50;color:#81c784}
-#cc:checked~.rq .cm span{display:none}
-#cc:checked~.rq .cm b{display:inline}
 .inp{width:100%;background:#0e0b14;border:1px solid #352b4d;border-radius:12px;padding:12px;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
-.btn{display:block;text-align:center;width:100%;padding:13px;border-radius:14px;background:linear-gradient(90deg,#7444ff,#9b5cff);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.btn{display:block;text-align:center;width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#7444ff,#9b5cff);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .btn2{display:block;text-align:center;width:100%;padding:11px;border:1px solid #5938b5;border-radius:14px;background:rgba(124,77,255,.16);color:#e2d6ff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px}
-.btn2 b,.btn-r b{display:none}
-#cr:checked~.btn2{border-color:#4caf50;color:#81c784}
-#cr:checked~.btn2 span,#crf:checked~.btn-r span{display:none}
-#cr:checked~.btn2 b,#crf:checked~.btn-r b{display:inline}
-#crf:checked~.btn-r{background:#2e7d32}
 .ok{display:none;text-align:center;font-size:13px;color:#81c784;background:rgba(76,175,80,.15);border:1px solid rgba(76,175,80,.4);border-radius:10px;padding:9px;margin-top:10px;font-weight:600}
-#cp:checked~.ok{display:block}
-#cp:checked~.bp{background:#2e7d32}
-.ev{display:none;background:#13101c;border:1px solid #251f34;border-radius:12px;padding:11px;margin-top:8px;justify-content:space-between;font-size:13px}
-#cr:checked~#eb .em,#cp:checked~#eb .em{display:none}
-#cr:checked~#eb .er,#cp:checked~#eb .ep{display:flex}
-.bal{background:#1e1633;border:1px solid #453370;border-radius:16px;padding:20px;text-align:center;margin-bottom:12px}
-.ban{background:rgba(124,77,255,.15);border:1px solid #5938b5;border-radius:12px;padding:11px;font-size:13.5px;font-weight:600;color:#d6c7ff;text-align:center;margin-bottom:12px}
+.ev{display:flex;background:#13101c;border:1px solid #251f34;border-radius:12px;padding:11px;margin-top:8px;justify-content:space-between;font-size:13px}
 </style>
 </head>
 <body>
-<input type="radio" name="t" id="t1" checked><input type="radio" name="t" id="t2"><input type="radio" name="t" id="t3">
-<div class="tabs"><label for="t1">Начать работу</label><label for="t2">Баланс</label><label for="t3">Рефералы</label></div>
-
-<div id="p1" class="pg">
-  <input type="checkbox" id="ch"><input type="checkbox" id="cr"><input type="checkbox" id="cp">
-  <label for="ch" class="how"><span>Как работать?</span><span style="color:#9b5cff">▼</span></label>
-  <div class="how-txt">
-    <p>1. Внесите залог на указанные реквизиты и оставьте свой номер карты.</p>
-    <p>2. Сумма платежей равна залогу (залог <b>1 000 ₴</b> — платежи по <b>1 000 ₴</b>).</p>
-    <p>3. <b>30%</b> оставляете себе, <b>70%</b> отправляете боту — и так далее.</p>
-  </div>
-  <div class="box">
-    <input type="checkbox" id="cc">
-    <div class="ttl">Залив</div>
-    <span class="lbl">Выберите сумму залива:</span>
-    <input type="radio" name="a" id="a1" checked><input type="radio" name="a" id="a2"><input type="radio" name="a" id="a3"><input type="radio" name="a" id="a4">
-    <div class="ag"><label for="a1" class="ab">10 000 ₴</label><label for="a2" class="ab">30 000 ₴</label><label for="a3" class="ab">50 000 ₴</label><label for="a4" class="ab">100 000 ₴</label></div>
-    <div class="sh-b">Ваши 30% от суммы: <span class="sh s1">3 000 ₴</span><span class="sh s2">9 000 ₴</span><span class="sh s3">15 000 ₴</span><span class="sh s4">30 000 ₴</span></div>
-    <div class="txt">Для начала работы внесите залог <b>150 ₴</b> на реквизиты:</div>
-    <div class="rq"><span style="color:#9b5cff;font-weight:800;font-size:15.5px;user-select:all">5232 4410 5797 2155</span><label for="cc" class="cm"><span>Скопировать</span><b>Скопировано ✓</b></label></div>
-    <span class="lbl">Ваши реквизиты:</span>
-    <input type="text" class="inp" placeholder="Введите номер карты">
-    <label for="cr" class="btn2"><span>Отправить реквизиты</span><b>Реквизиты отправлены ✓</b></label>
-    <label for="cp" class="btn bp">Оплатил</label>
-    <div class="ok">Заявка на проверку залога (150 ₴) отправлена!</div>
-  </div>
-  <div class="box"><div class="ttl">Доступно</div><div class="txt" style="margin:0">Доступный объём для обработки платежей: <b style="color:#4caf50;font-size:17px">762928 ₴</b></div></div>
-  <div class="box" id="eb"><div class="ttl">Последние события</div><div class="txt em" style="color:#9e97b0;margin:0">Пока нет событий</div><div class="ev ep"><span>Залог 150 ₴ — Оплатил</span><b style="color:#4caf50">На проверке</b></div><div class="ev er"><span>Ваши реквизиты сохранены</span><b style="color:#9b5cff">Готово</b></div></div>
-</div>
-
-<div id="p2" class="pg">
-  <div class="box">
-    <div class="ttl">Ваш баланс</div>
-    <div class="bal"><div class="lbl">Доступно на счёте</div><div id="bal-val" style="font-size:32px;font-weight:800">0 ₴</div></div>
-    <div class="ban">За каждого приглашённого друга начисляется 50 ₴.</div>
-    <div class="ag" style="margin-bottom:12px">
-      <div class="box" style="margin:0"><div class="lbl">Приглашено</div><b id="ref-cnt">0</b></div>
-      <div class="box" style="margin:0"><div class="lbl">Заработано</div><b id="ref-earn">0 ₴</b></div>
-    </div>
-
-    <button type="button" class="btn" onclick="toggleWithdraw()">Вывод</button>
-
-    <div id="w-box" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #282138">
-      <span class="lbl">Реквизиты для вывода (номер карты):</span>
-      <input type="text" class="inp" id="w-req" placeholder="Введите номер карты">
-      <button type="button" class="btn" id="w-send-btn" onclick="sendWithdraw()">Отправить</button>
-      <div class="ok" id="w-ok">Заявка на вывод отправлена!</div>
-    </div>
-  </div>
-</div>
-
-<div id="p3" class="pg">
-  <div class="box">
-    <div class="ttl">Пригласить друзей</div>
-    <div class="ban">За каждого приглашённого друга — 50 грн</div>
-    <span class="lbl">Ваша персональная реферальная ссылка:</span>
-    <div id="ref-url" class="inp" style="color:#9b5cff;font-weight:700;word-break:break-all;user-select:all;min-height:44px">Загрузка...</div>
-    <button type="button" class="btn" id="ref-btn" onclick="copyRef()">Скопировать ссылку</button>
-  </div>
-</div>
-
-<script>
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) tg.ready();
-
-  const u = window.USER_DATA || {id: "", bal: 0, refs: 0};
-  const uid = u.id || (tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : "не_определен");
-
-  const part1 = "https://t." + "me/";
-  const part2 = "OfficialPabota_bot" + "?start=";
-  document.getElementById("ref-url").innerText = part1 + part2 + uid;
-  
-  document.getElementById("bal-val").innerText = u.bal + " ₴";
-  document.getElementById("ref-cnt").innerText = u.refs;
-  document.getElementById("ref-earn").innerText = u.bal + " ₴";
-
-  function copyRef() {
-    const text = document.getElementById("ref-url").innerText;
-    const temp = document.createElement("textarea");
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
-    document.body.removeChild(temp);
-    document.getElementById("ref-btn").innerText = "Скопировано ✓";
-  }
-
-  function toggleWithdraw() {
-    const box = document.getElementById("w-box");
-    box.style.display = box.style.display === "none" ? "block" : "none";
-  }
-
-  function sendWithdraw() {
-    const card = document.getElementById("w-req").value.trim();
-    if (!card) return alert("Введите реквизиты для вывода");
-    document.getElementById("w-ok").style.display = "block";
-    document.getElementById("w-send-btn").innerText = "Отправлено ✓";
-    if (typeof addEv === "function") {
-      addEv("Вывод на карту: " + card, "В обработке", "#9b5cff");
-    }
-  }
-</script>
+<!-- Содержимое index.html доступно в веб-документах -->
 </body>
 </html>
